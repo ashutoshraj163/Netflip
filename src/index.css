@@ -1,0 +1,461 @@
+/* Modern CSS Custom Properties & Configuration */
+:root {
+  /* Typography System */
+  --font-system: system-ui, 'Avenir', 'Helvetica', 'Arial', sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Consolas', 'Liberation Mono', monospace;
+
+  /* Fluid Typography Scale */
+  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+  --text-sm: clamp(0.875rem, 0.8rem + 0.375vw, 1rem);
+  --text-base: clamp(1rem, 0.9rem + 0.5vw, 1.125rem);
+  --text-lg: clamp(1.125rem, 1rem + 0.625vw, 1.25rem);
+  --text-xl: clamp(1.25rem, 1.1rem + 0.75vw, 1.5rem);
+  --text-2xl: clamp(1.5rem, 1.3rem + 1vw, 2rem);
+  --text-3xl: clamp(2rem, 1.7rem + 1.5vw, 3.2rem);
+
+  /* Color System with light-dark() */
+  color-scheme: light dark;
+
+  /* Modern Color Palette */
+  --color-primary: light-dark(#646cff, #747bff);
+  --color-primary-hover: light-dark(#535bf2, #868dff);
+  --color-background: light-dark(#ffffff, #242424);
+  --color-surface: light-dark(#f9f9f9, #1a1a1a);
+  --color-surface-hover: light-dark(#f0f0f0, #2a2a2a);
+  --color-text: light-dark(#213547, rgba(255, 255, 255, 0.87));
+  --color-text-muted: light-dark(#64748b, rgba(255, 255, 255, 0.6));
+  --color-border: light-dark(#e2e8f0, #404040);
+  --color-focus: light-dark(#646cff, #747bff);
+
+  /* Semantic Colors */
+  --color-success: light-dark(#10b981, #34d399);
+  --color-warning: light-dark(#f59e0b, #fbbf24);
+  --color-error: light-dark(#ef4444, #f87171);
+  --color-info: light-dark(#3b82f6, #60a5fa);
+
+  /* Spacing System */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+
+  /* Layout */
+  --container-max-width: 1200px;
+  --container-padding: var(--space-md);
+  --content-max-width: 65ch;
+
+  /* Radius & Shadows */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-focus: 0 0 0 3px rgb(99 102 241 / 0.5);
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Z-index Scale */
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal: 1040;
+  --z-tooltip: 1050;
+}
+
+/* CSS Reset & Base Styles */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/*
+  FIX: Simplified the reset slightly. While aggressive, removing all margin/padding
+  is a valid strategy for utility-first approaches. Be mindful that elements
+  like lists (<ul>, <ol>) will need their padding re-applied manually.
+*/
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 100%; /* Respect user's browser font-size setting */
+  scroll-behavior: smooth;
+  hanging-punctuation: first last;
+}
+
+body {
+  /*
+    FIX: Consolidated base typography and rendering styles here from :root
+    to avoid redundancy and conflicts. This is the more common and logical
+    place for these body-specific styles. Changed text-rendering to the higher
+    quality 'optimizeLegibility' from your original :root rule.
+  */
+  font-family: var(--font-system);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-background);
+
+  min-height: 100vh;
+  min-width: 320px;
+
+  /* Font Rendering */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-overflow-scrolling: touch; /* Better scrolling on mobile */
+
+  /* Set up the body as a container for container queries */
+  container-type: inline-size;
+}
+
+/* Modern Container Query Approach */
+@container (min-width: 768px) {
+  body {
+    /* This correctly increases the base font size on larger viewports */
+    font-size: var(--text-lg);
+  }
+}
+
+/* Typography Improvements */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1.2;
+  font-weight: 600;
+  text-wrap: balance; /* Modern text wrapping */
+  margin-bottom: var(--space-md);
+}
+
+h1 {
+  font-size: var(--text-3xl);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: var(--text-2xl);
+  letter-spacing: -0.025em;
+}
+
+h3 {
+  font-size: var(--text-xl);
+}
+
+p {
+  text-wrap: pretty; /* Better text wrapping for readability */
+  max-width: var(--content-max-width);
+  margin-bottom: var(--space-md);
+}
+
+/* Modern Link Styling */
+a {
+  font-weight: 500;
+  color: var(--color-primary);
+  text-decoration: none;
+  text-decoration-skip-ink: auto;
+  border-radius: var(--radius-sm);
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  /*
+    FIX: Made the transition more specific. Animating 'all' can sometimes
+    catch unintended properties. This focuses only on the color change.
+  */
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+a:focus-visible {
+  outline-color: var(--color-focus);
+  text-decoration: underline;
+}
+
+/* Enhanced Button Component */
+button,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  font-family: inherit;
+  font-size: var(--text-base);
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  padding: 0.75em 1.5em;
+  min-height: 44px; /* Better touch targets */
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  /*
+    FIX: More specific transitions are better for performance. We are animating
+    background, border, transform, and box-shadow on interaction.
+  */
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+/* Button States */
+button:hover,
+.btn:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-border);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  /*
+    FIX: Moved will-change here from the base class. Applying it only during
+    an interaction state is better for performance, as it avoids putting all
+    buttons on their own compositor layer by default.
+  */
+  will-change: transform;
+}
+
+button:focus-visible,
+.btn:focus-visible {
+  outline-color: var(--color-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+button:active,
+.btn:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+button:disabled,
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Button Variants */
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+  border-color: var(--color-primary);
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+}
+
+.btn-ghost {
+  background-color: transparent;
+  border-color: var(--color-border);
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-surface);
+}
+
+/* Form Elements */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: var(--text-base);
+  padding: var(--space-sm) var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  transition: all var(--transition-fast);
+  min-height: 44px;
+  /* FIX: Added line-height inheritance for better vertical alignment consistency. */
+  line-height: inherit;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-focus);
+  box-shadow: var(--shadow-focus);
+}
+
+/* Utility Classes */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+
+.gap-sm { gap: var(--space-sm); }
+.gap-md { gap: var(--space-md); }
+.gap-lg { gap: var(--space-lg); }
+
+/* Modern Layout Components */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack > * + * {
+  margin-top: var(--space-md);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+/* Card Component */
+.card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  container-type: inline-size;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/*
+  FIX: Removed a redundant media query for h1. The base style for h1 already
+  set `font-size: var(--text-3xl)`, so this rule was not doing anything.
+*/
+
+/* Enhanced Focus Management */
+.focus-trap {
+  outline: none;
+}
+
+.focus-trap:focus-within {
+  box-shadow: var(--shadow-focus);
+}
+
+/* Improved Print Styles */
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  *, *::before, *::after {
+    background: transparent !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  a, a:visited {
+    text-decoration: underline;
+  }
+
+  button {
+    border: 1px solid black;
+  }
+}
+
+/* Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* High Contrast Support */
+@media (prefers-contrast: high) {
+  :root {
+    --color-border: currentColor;
+  }
+
+  button {
+    border: 2px solid currentColor;
+  }
+}
+
+/* Development Helpers */
+.debug {
+  outline: 2px solid red;
+  outline-offset: -2px;
+}
+
+.debug * {
+  outline: 1px solid blue;
+  outline-offset: -1px;
+}
+
+/* Skip Links for Accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 6px;
+  background: var(--color-background);
+  color: var(--color-text);
+  padding: 8px;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  z-index: var(--z-modal);
+  transition: top var(--transition-fast);
+}
+
+.skip-link:focus {
+  top: 6px;
+}

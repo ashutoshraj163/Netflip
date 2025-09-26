@@ -1,0 +1,22 @@
+{
+  "tasks": [
+    {
+      "id": "consolidate-css",
+      "description": "Consolidate duplicate CSS files (App.css and NetflixLanding.css) into one modern file",
+      "status": "in_progress",
+      "subtasks": [
+        "Compare App.css and NetflixLanding.css for differences",
+        "Update App.css with modern fluid typography and spacing from index.css",
+        "Replace fixed pixel values with responsive units and CSS variables",
+        "Add modern interactive UI elements (hover states, transitions, focus styles)",
+        "Implement container queries for better responsive design",
+        "Remove duplicate NetflixLanding.css file"
+      ]
+    },
+    {
+      "id": "test-ui",
+      "description": "Test the updated UI in browser for modern look and responsiveness",
+      "status": "pending"
+    }
+  ]
+}
